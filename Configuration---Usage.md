@@ -1,4 +1,4 @@
-## Script Config
+## Script Usage
 
 Installing the mshuff module should automatically add the mshuff script to your path, configuration for this script occurs entirely through command line arguments:
 
