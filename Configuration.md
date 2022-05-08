@@ -1,3 +1,16 @@
+## Script Config
+
+Installing the mshuff module should automatically add the mshuff script to your path, configuration for this script occurs entirely through command line arguments:
+
+| Argument | Datatype      | Use Case                                                     |
+| -------- | ------------- | ------------------------------------------------------------ |
+| -u       | string        | Domain name of the target libretime instance, omit any preceding scheme or following path, a valid example would be "foo.libretime.bar" |
+| -c       | string string | Username and password of a libretime account with read/write access to the API, separated by whitespace, a valid example would be "foo bar" |
+| -n       | int           | The show which is scheduled next in the running order is highly likely to have already had a playlist loaded, this argument allows targeting a show further down the running order to correctly balance mshuff generating playlists and libretime loading them. |
+| -q       |               | Quiet mode, if present program output is suppressed.         |
+
+These are fairly limited in scope in order to make the operation of the script iself fairly simple, if you require more sophisticated control over playlist generation you'll likely need to directly modify the source code.
+
 ## Playlist Config
 
 Show content is defined through the "genre" field which should contain the following fields in valid json:
