@@ -14,7 +14,7 @@ Show content is defined through the "genre" field which should contain the follo
 {"sweeps":["general"], "tracks":["daytime","morning"], "bulletin":true}
 ```
 
-What this means in practice is "Populate this show with tracks tagged general, sweepers tagged general, and include a bulletin if possible". 
+What this means in practice is "Populate this show with tracks tagged daytime and/or morning, sweepers tagged general, and include a bulletin if possible". 
 
 Track/Sweeper tags are defined through the "mood" field of a library item, and multiple tags can be defined separated by whitespace. For example, a track with the mood field "daytime morning" will be valid for inclusion in playlists with "daytime" or "morning" in the tracks field.
 
