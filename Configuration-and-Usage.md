@@ -17,8 +17,8 @@ Show content is defined through the "genre" field which should contain the follo
 
 | Field    | Datatype | Use Case                                                     |
 | -------- | -------- | ------------------------------------------------------------ |
-| sweeps   | array    | Array of strings defining what sweeper tags should be included |
-| tracks   | array    | Array of tracks defining what track tags should be included  |
+| sweeps   | array    | key:value pairs defining what sweeper tags should be included |
+| tracks   | array    | key:value pairs defining what track tags should be included  |
 | bulletin | boolean  | True/False should the show lead with a bulletin              |
 
  This is an example of a valid playlist content definition:
