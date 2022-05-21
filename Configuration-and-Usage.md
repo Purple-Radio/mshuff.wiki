@@ -8,36 +8,65 @@ Installing the mshuff module should automatically add the mshuff script to your 
 | -c       | string string | Username and password of a libretime account with read/write access to the API, separated by whitespace, a valid example would be "foo bar" |
 | -n       | int           | The show which is scheduled next in the running order is highly likely to have already had a playlist loaded, this argument allows targeting a show further down the running order to correctly balance mshuff generating playlists and libretime loading them. |
 | -q       |               | Quiet mode, if present program output is suppressed.         |
+| -v       |               | Output current version         |
 
 These are fairly limited in scope in order to make the operation of the script itself fairly simple, if you require more sophisticated control over playlist generation you'll likely need to directly modify the source code.
 
 ## Playlist Config
 
-Show content is defined through the "genre" field which should contain the following fields in valid json:
+When run the script reads the genre field of the target show and attempts to find a matching config file in the users XDG_CONFIG_HOME/mshuff (example ~/.config/mshuff). For instance a show with the genre tag "mellow_groove" would try to pull the config "mellow_groove.json" from the config directory. Config files can contain the following fields:
 
 | Field    | Datatype | Use Case                                                     |
 | -------- | -------- | ------------------------------------------------------------ |
-| sweeps   | array    | key:value pairs defining what sweeper tags should be included |
-| tracks   | array    | key:value pairs defining what track tags should be included  |
+| name   | string    | Name of the playlist, currently unused metadata |
+| description   | string    | Description of the playlist, currently unused metadata  |
 | bulletin | boolean  | True/False should the show lead with a bulletin              |
+| content | array      | array of json objects each defining a specific category of content that should be included in the show |
+| random | array | array of strings referring to other playlist files, special case that allows show content to be picked at random from a number of different playlists, other fields are ignored if this is present |
+
+A content object can contain the following fields:
+
+| Field    | Datatype | Use Case                                                     |
+| weight   | number   | Weighting of this category in track selection |
+| exact | boolean | True/False should the fields only return equal in the case of an exact match, false considers fields matching if either string is contained within the other e.g. "hip" would match "hip-hop" |
+| fields | object | Key/value pairs defining track fields and what value they should match to be considered for inclusion |
 
  This is an example of a valid playlist content definition:
 
 ```json
 {
-  "tracks": {
-    "mood": "daytime;evening",
-    "genre": "jazz"
-  },
-  "sweeps": {
-    "mood": "general"
-  },
-  "bulletin": true
-}
+    "name": "Mellow Groove",
+    "description": "Merge of 'The Groove' and 'Mellow Rap' compiled by the 2021-22 music team",
+    "bulletin": true,
+    "content": [
+        {
+            "weight": 3,
+            "exact": true,
+            "fields": {
+              "track_type": "SONG",
+              "genre": "mellow_rap"
+            }
+        },
+        {
+            "weight": 3,
+            "exact": true,
+            "fields": {
+              "track_type": "SONG",
+              "genre": "the_groove"
+            }
+        },
+        {
+            "weight": 1,
+            "exact": true,
+            "fields": {
+              "track_type": "SWEEP",
+              "genre": "general"
+            }
+        }
+    ]
+} 
 ```
 
-What this means in practice is "Populate this show with tracks with a mood field containing daytime or evening and/or a genre field containing jazz, sweepers tagged general, and include a bulletin if possible". 
-
-Track/Sweeper tags are defined through the fields of a library item, and multiple tags can be defined in a single field separated by semicolons. For example, a track with the mood field "daytime;morning" will be valid for inclusion in playlists with {"mood":"daytime"} or {"mood":"morning"} in the tracks field.
+What this means in practice is "construct a show with songs whose genre field is either "mellow_rap" or "the_groove", and also include general sweepers. The weights setup here mean that on average there will be 3 mellow_rap tracks and 3 the_groove tracks to each sweeper.
 
 Bulletins are constructed by finding the first library item with the title "Bulletin Intro", and then following that by the most recently uploaded track with type "BULLETIN". If no bulletin was uploaded within the last 24 hours, bulletin intros are automatically disabled to prevent outdated news being re-aired.
