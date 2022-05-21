@@ -8,7 +8,7 @@
 ```shell
 git clone https://github.com/Purple-Radio/mshuff
 cd mshuff
-pip3 install --user .
+python3 -m pip install --user .
 ```
 
 
