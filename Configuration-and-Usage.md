@@ -26,7 +26,8 @@ When run the script reads the genre field of the target show and attempts to fin
 
 A content object can contain the following fields:
 
-| Field    | Datatype | Use Case                                                     |
+| Field    | Datatype | Use Case |
+| ---- | ---- | ---- |
 | weight   | number   | Weighting of this category in track selection |
 | exact | boolean | True/False should the fields only return equal in the case of an exact match, false considers fields matching if either string is contained within the other e.g. "hip" would match "hip-hop" |
 | fields | object | Key/value pairs defining track fields and what value they should match to be considered for inclusion |
