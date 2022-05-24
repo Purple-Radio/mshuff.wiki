@@ -18,8 +18,8 @@ When run the script reads the genre field of the target show and attempts to fin
 
 | Field    | Datatype | Use Case                                                     |
 | -------- | -------- | ------------------------------------------------------------ |
-| name   | string    | Name of the playlist, currently unused metadata |
-| description   | string    | Description of the playlist, currently unused metadata  |
+| name   | string    | Name of the playlist, written to shows with an r: prefix before the mshuff playlist name |
+| description   | string    | Description of the playlist, written to shows with an r: prefix before the mshuff playlist name |
 | bulletin | boolean  | True/False should the show lead with a bulletin              |
 | content | array      | array of json objects each defining a specific category of content that should be included in the show |
 | random | array | array of strings referring to other playlist files, special case that allows show content to be picked at random from a number of different playlists, other fields are ignored if this is present |
